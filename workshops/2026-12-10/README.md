@@ -4,7 +4,7 @@
 
 - [下載 PowerPoint 投影片](slides.pptx)（含講師備註）｜[下載 PDF 投影片](slides.pdf)
 - [下載離線實作包](ohzdp-case.zip)｜[學員實作手冊](lab.md)｜[AI Agent 更新 Skill](agent/SKILL.md)
-- [臺灣 22 項候選公開證據與資料下載](public-evidence/)｜[9/10 既有四步教材](../../materials/labs/README.md)
+- [臺灣 22 項候選公開證據](public-evidence/)｜[逐候選索資總表](public-evidence/methodology-gap-summary.csv)｜[方法學背景欄位明細](public-evidence/methodology-background.csv)｜[9/10 既有四步教材](../../materials/labs/README.md)
 
 ## 課程時間
 
@@ -27,7 +27,7 @@
 
 準備一台筆電、可開啟本機 HTML 的瀏覽器，以及可開啟 CSV 的試算表軟體。先下載離線實作包並完整解壓縮，開啟 `case/index.html` 與 `public-evidence/taiwan-candidates.csv`。工作台解壓後可離線，查核官方連結時需連網。若希望親手試做 AI 摘錄，請先確認可登入單位允許使用的 AI 工具。Git 與 Node.js 只供進階示範。
 
-臺灣案例使用官方公開數字、分類與通報時限，保留口徑差異及待查原因。計分工作台用 Z01 至 Z06 虛構項目、五道題目和三份示範票完整演練。正式計分須由權責單位確認候選、題目、判答證據與適用範圍。
+臺灣案例依方法學第二步逐一查證 22 項候選的 30 個背景欄位。請開啟 `public-evidence/methodology-gap-summary.csv`，再依候選及欄位編號查閱明細中的公開值、口徑或索資窗口。計分工作台用 Z01 至 Z06 虛構項目、五道題目和三份示範票完整演練。正式計分須由權責單位確認候選、題目、判答證據與適用範圍。
 
 ## 方法學出處
 
