@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>22 個候選資料查證｜12/10 工作坊</title>
+  <link rel="stylesheet" href="../case/style.css">
+  <script defer src="review-data.js"></script>
+  <script defer src="review.js"></script>
+</head>
+<body>
+  <header>
+    <div class="page">
+      <p class="eyebrow">2026.12.10　人畜共通工作坊</p>
+      <h1>22 個候選資料查證</h1>
+      <p>練習審查公開證據、記下課堂篩選決定，再把待補項目交給下一組。</p>
+      <nav aria-label="實作步驟">
+        <a href="#evidence">查證與篩選</a>
+        <a href="#handoff">補件交接</a>
+        <a href="../case/index.html#weights">權重與排序練習</a>
+        <a href="methodology-background.csv" download>下載 660 格 CSV</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page">
+    <section id="evidence">
+      <h2>步驟一至三　選候選、核對證據、記錄篩選</h2>
+      <p id="snapshot"></p>
+      <label for="candidate">候選</label>
+      <select id="candidate"></select>
+      <p id="coverage" role="status"></p>
+      <label for="field">方法學欄位</label>
+      <select id="field"></select>
+      <dl id="record" class="evidence-record"></dl>
+      <form id="screen">
+        <fieldset>
+          <legend>本組課堂篩選紀錄</legend>
+          <label for="decision">篩選決定</label>
+          <select id="decision" required>
+            <option value="">請選擇</option>
+            <option>納入本輪教學查證</option>
+            <option>暫緩確認候選範圍</option>
+            <option>排除於本輪教學題目的範圍</option>
+          </select>
+          <label class="form-label" for="screenReason">篩選理由與範圍依據</label>
+          <textarea id="screenReason" rows="2" maxlength="800" required></textarea>
+          <div class="actions"><button type="submit">儲存篩選</button></div>
+        </fieldset>
+      </form>
+    </section>
+    <section>
+      <h2>步驟四　判斷本欄資料能否支持題目</h2>
+      <p>題目請寫明對象、期間及所需證據。若證據只支持上位分類、部分期間或替代指標，保留待索資。已證實的 0 可引用原始表格。</p>
+      <form id="answer">
+        <fieldset>
+          <legend id="answer-target">判答紀錄</legend>
+          <label class="form-label" for="question">題目</label>
+          <input id="question" maxlength="200" required>
+          <label class="form-label" for="disposition">判答狀態</label>
+          <select id="disposition" required>
+            <option value="">請選擇</option>
+            <option>採用現有公開證據</option>
+            <option>待索資</option>
+            <option>待確認量測定義</option>
+            <option>轉權責單位內部審查</option>
+          </select>
+          <label class="form-label" for="answerReason">採用理由／缺口與所需資料</label>
+          <textarea id="answerReason" rows="3" maxlength="1200" required></textarea>
+          <label class="form-label" for="owner">索資窗口（待補時必填）</label>
+          <input id="owner" maxlength="160">
+          <div class="actions"><button type="submit">儲存判答</button></div>
+        </fieldset>
+      </form>
+      <p id="status" class="status" role="status"></p>
+    </section>
+    <section id="handoff">
+      <h2>按欄位交接待補資料</h2>
+      <p>本組新增的待補筆數會隨判答更新。預設以候選編號、欄位編號排列。</p>
+      <div id="queue"></div>
+      <label for="reviewer">複核者角色或小組</label>
+      <input id="reviewer" maxlength="100" placeholder="例如：第 2 組資料複核">
+      <div class="actions">
+        <button id="download-review" type="button">下載本組查證紀錄 JSON</button>
+        <a href="../case/index.html#weights">前往權重與排序練習</a>
+      </div>
+      <p id="download-status" class="status" role="status"></p>
+    </section>
+  </main>
+  <footer><div class="page">教材版本 2026-12-10.2　紀錄存在目前分頁，離開前請下載</div></footer>
+</body>
+</html>

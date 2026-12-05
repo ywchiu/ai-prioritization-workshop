@@ -1,7 +1,7 @@
 "use strict";
 
 const caseData = {
-  version: "2026-12-10.1",
+  version: "2026-12-10.2",
   criteria: [
     { id: "C1", name: "紀錄涵蓋範圍", question: "教學紀錄涵蓋幾個行政區？", options: { "1": "1 區", "2": "2 區", "3": "3 區" } },
     { id: "C2", name: "證據複核需求", question: "有幾筆紀錄需要人工複核？", options: { "1": "0 筆", "2": "1 筆", "3": "2 筆以上" } },

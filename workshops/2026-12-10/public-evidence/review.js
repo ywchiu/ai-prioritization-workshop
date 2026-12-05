@@ -1,0 +1,192 @@
+"use strict";
+
+const byId = id => document.getElementById(id);
+const snapshot = publicEvidenceSnapshot;
+const screening = new Map();
+const answers = new Map();
+const adopt = "採用現有公開證據";
+const internal = "轉權責單位內部審查";
+
+function node(tag, value) {
+  const element = document.createElement(tag);
+  element.textContent = value;
+  return element;
+}
+
+function addOption(select, value, label) {
+  const option = node("option", label);
+  option.value = value;
+  select.add(option);
+}
+
+function selection() {
+  const id = byId("candidate").value;
+  const field = byId("field").value;
+  return { id, field, key: id + "/" + field, row: snapshot.candidates[id].fields[field] };
+}
+
+function recordRow(list, label, value) {
+  list.append(node("dt", label), node("dd", value || "—"));
+}
+
+function showCandidate() {
+  const id = byId("candidate").value;
+  const saved = screening.get(id);
+  byId("decision").value = saved?.decision ?? "";
+  byId("screenReason").value = saved?.reason ?? "";
+  const candidate = snapshot.candidates[id];
+  const reviewed = [...answers.values()].filter(item => item.candidateId === id).length;
+  const counts = Object.entries(candidate.counts).map(([label, count]) => label + " " + count);
+  byId("coverage").textContent = counts.join(" ／ ") + "。本組已記錄 " + reviewed + " 個欄位。";
+  showField();
+}
+
+function showField() {
+  const { id, field, key, row } = selection();
+  const [status, value, scope, period, source, limit, owner, request] = row;
+  const list = byId("record");
+  list.replaceChildren();
+  recordRow(list, "盤點狀態", status);
+  recordRow(list, "公開查證結果", value);
+  recordRow(list, "適用地區與期間", [scope, period].filter(Boolean).join(" ／ "));
+  const links = node("dd", "");
+  for (const [index, ref] of source.split("｜").filter(Boolean).entries()) {
+    if (index) links.append("　");
+    if (ref.startsWith("https://") || /^[a-z][a-z-]*\.csv$/.test(ref)) {
+      const link = node("a", ref.endsWith(".csv") ? ref : "開啟來源 " + (index + 1));
+      link.href = ref;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      links.append(link);
+    } else {
+      links.append(ref);
+    }
+  }
+  if (!links.childNodes.length) links.textContent = "—";
+  list.append(node("dt", "來源"), links);
+  recordRow(list, "缺口原因／限制", limit);
+  recordRow(list, "建議索資窗口", owner);
+  recordRow(list, "索資項目", request);
+  byId("answer-target").textContent = id + "　" + snapshot.candidates[id].name + "／" + field;
+  const saved = answers.get(key);
+  byId("question").value = saved?.question ?? "";
+  byId("disposition").value = saved?.disposition ?? "";
+  byId("answerReason").value = saved?.reason ?? "";
+  byId("owner").value = saved?.owner ?? owner;
+  byId("disposition").options[1].disabled = !value;
+  for (const option of byId("disposition").options) {
+    if (option.value && option.value !== adopt) {
+      option.disabled = status === "由權責單位內部審查" && option.value !== internal;
+    }
+  }
+  showStatus("已開啟 " + key + "「" + snapshot.fields[field][1] + "」。");
+}
+
+function showStatus(message, error = false) {
+  byId("status").textContent = message;
+  byId("status").classList.toggle("error", error);
+}
+
+function sortedAnswers() {
+  return [...answers.values()].sort((a, b) => a.key.localeCompare(b.key));
+}
+
+function showQueue() {
+  const pending = sortedAnswers().filter(item =>
+    item.disposition !== adopt && !screening.get(item.candidateId).decision.startsWith("排除"));
+  const element = byId("queue");
+  if (!pending.length) {
+    element.replaceChildren(node("p", "本組目前沒有新增的待補紀錄。"));
+    return;
+  }
+  const list = node("ol", "");
+  for (const item of pending) {
+    const label = [item.key, item.disposition, item.owner, item.reason].join(" ／ ");
+    const button = node("button", label);
+    button.type = "button";
+    button.className = "secondary";
+    button.addEventListener("click", () => {
+      byId("candidate").value = item.candidateId;
+      byId("field").value = item.fieldId;
+      showCandidate();
+      byId("field").focus();
+    });
+    const entry = node("li", "");
+    entry.append(button);
+    list.append(entry);
+  }
+  element.replaceChildren(node("p", "待補 " + pending.length + " 筆"), list);
+}
+
+byId("snapshot").textContent = "公開證據快照 " + snapshot.asOf + "。按候選編號與欄位編號追溯原始資料。";
+for (const [id, candidate] of Object.entries(snapshot.candidates).sort(([a], [b]) => a.localeCompare(b))) {
+  addOption(byId("candidate"), id, id + "　" + candidate.name);
+}
+for (const [id, [domain, label]] of Object.entries(snapshot.fields).sort(([a], [b]) => a.localeCompare(b))) {
+  addOption(byId("field"), id, id + "　" + domain + "／" + label);
+}
+byId("candidate").value = "01";
+byId("field").value = "03";
+byId("candidate").addEventListener("change", showCandidate);
+byId("field").addEventListener("change", showField);
+
+byId("screen").addEventListener("submit", event => {
+  event.preventDefault();
+  const { id, field } = selection();
+  const reason = byId("screenReason").value.trim();
+  if (!reason) return showStatus("請填寫篩選理由。", true);
+  screening.set(id, { candidateId: id, fieldId: field, decision: byId("decision").value, reason });
+  showQueue();
+  showStatus("已儲存候選 " + id + " 的篩選紀錄。");
+});
+
+byId("answer").addEventListener("submit", event => {
+  event.preventDefault();
+  const { id, field, key, row } = selection();
+  if (!screening.has(id)) return showStatus("請先儲存候選 " + id + " 的篩選紀錄。", true);
+  if (screening.get(id).decision.startsWith("排除")) {
+    return showStatus("此候選已排除於本輪教學題目。重做篩選後可建立判答。", true);
+  }
+  const question = byId("question").value.trim();
+  const reason = byId("answerReason").value.trim();
+  const owner = byId("owner").value.trim();
+  const disposition = byId("disposition").value;
+  if (!question || !reason || (disposition !== adopt && !owner)) {
+    return showStatus("請填題目、理由及待補資料的窗口。", true);
+  }
+  answers.set(key, {
+    key, candidateId: id, fieldId: field, question, disposition, reason, owner,
+    limits: row[5], source: row[4], evidenceStatus: row[0], evidencePeriod: row[3], evidenceScope: row[2],
+    answerValue: disposition === adopt ? row[1] : null
+  });
+  showCandidate();
+  showQueue();
+  showStatus("已儲存 " + key + " 的判答。");
+});
+
+byId("download-review").addEventListener("click", () => {
+  const reviewer = byId("reviewer").value.trim();
+  const status = byId("download-status");
+  if (!reviewer || !screening.size) {
+    status.textContent = "請填寫複核者角色或小組，並至少儲存一筆篩選紀錄。";
+    return;
+  }
+  const receipt = {
+    workshopVersion: "2026-12-10.2", evidenceDate: snapshot.asOf, reviewer,
+    exportedAt: new Date().toISOString(),
+    screening: [...screening.values()].sort((a, b) => a.candidateId.localeCompare(b.candidateId)),
+    answers: sortedAnswers().map(answer => ({
+      ...answer, active: !screening.get(answer.candidateId).decision.startsWith("排除")
+    }))
+  };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(receipt, null, 2)], { type: "application/json" }));
+  const link = node("a", "");
+  link.href = url;
+  link.download = "ohzdp-public-evidence-review.json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  status.textContent = "已匯出查證紀錄。";
+});
+
+showCandidate();
+showQueue();
