@@ -1,0 +1,72 @@
+:root {
+  color-scheme: light;
+  --ink: #142e36;
+  --muted: #496067;
+  --teal: #0a615e;
+  --paper: #f5f7f3;
+  --line: #cbd9d2;
+  --white: #fff;
+  font: 100%/1.55 system-ui, "Microsoft JhengHei", "PingFang TC", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.page {
+  width: min(72rem, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+header {
+  background: #112f34;
+  color: var(--white);
+  padding: 3rem 0 2.25rem;
+}
+
+h1, h2 { line-height: 1.25; margin: 0; }
+h1 { font-size: clamp(2.25rem, 6vw, 4rem); }
+h2 { font-size: clamp(1.4rem, 4vw, 2rem); }
+p { margin: .6rem 0 1rem; }
+.eyebrow { color: #b7e8d6; font-weight: 650; letter-spacing: .06em; }
+nav, .actions { display: flex; flex-wrap: wrap; gap: .65rem 1rem; }
+nav a { color: #c0f8e1; text-underline-offset: .26em; }
+
+section {
+  background: var(--white);
+  padding: clamp(1rem, 3vw, 2rem);
+  margin: 1.4rem 0;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+}
+
+section > p { color: var(--muted); }
+label, summary { font-weight: 650; }
+select, button {
+  padding: .5rem .75rem;
+  font: inherit;
+  border: 1px solid var(--teal);
+  border-radius: .3rem;
+  background: var(--white);
+  color: var(--ink);
+}
+
+select { max-width: 100%; }
+button { background: var(--teal); color: var(--white); cursor: pointer; }
+button.secondary { background: var(--white); color: var(--teal); }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 3px solid #ba6400; outline-offset: 3px; }
+.actions, details { margin: 1rem 0 .5rem; }
+.status { border-left: 4px solid #087b70; padding-left: .8rem; }
+.status.error { border-color: #a04e23; color: #813913; }
+
+.table-wrap { overflow-x: auto; margin: .9rem 0; }
+table { width: 100%; border-collapse: collapse; font-size: .96rem; }
+caption { text-align: left; font-weight: 650; margin-bottom: .4rem; }
+th, td { text-align: left; padding: .57rem .68rem; border-bottom: 1px solid var(--line); }
+thead th { background: #e4efeb; }
+tbody th { white-space: nowrap; }
+.numeric { text-align: right; font-variant-numeric: tabular-nums; }
+td select { min-width: 6rem; }
+footer { color: var(--muted); padding: .25rem 0 2rem; }

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OHZDP 排序工作台｜12/10 工作坊</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="workbench.js"></script>
+</head>
+<body>
+  <header>
+    <div class="page">
+      <p class="eyebrow">2026.12.10　人畜共通工作坊</p>
+      <h1>OHZDP 排序工作台</h1>
+      <p>用虛構案例走完整個流程。畫面中的資料、權重及名次皆為教學示範。</p>
+      <nav aria-label="實作步驟">
+        <a href="../public-evidence/taiwan-candidates.csv" download>下載臺灣候選公開證據</a>
+        <a href="#inputs">接續步驟一至四</a>
+        <a href="#weights">計算權重</a>
+        <a href="#scores">試算排序</a>
+        <a href="#agent">複核知識庫更新</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page">
+    <section id="inputs">
+      <h2>步驟一至四　確認輸入</h2>
+      <p>以項目編號對照候選、資料摘錄與納入紀錄，再看各題的分級規則。來源情境為虛構三個行政區。</p>
+      <div id="input-table"></div>
+      <details open>
+        <summary>五項標準及對應問題</summary>
+        <div id="question-table"></div>
+      </details>
+    </section>
+    <section id="weights">
+      <h2>步驟五　算出群體權重</h2>
+      <p>每份表有十組比較。選擇「載入矛盾範例」練習看一致性，修正後再整合。</p>
+      <label for="voter">編輯比較表</label>
+      <select id="voter"></select>
+      <div id="vote-controls"></div>
+      <div class="actions">
+        <button id="compute">重新計算</button>
+        <button id="contradiction" class="secondary">載入矛盾範例</button>
+        <button id="reset" class="secondary">恢復示範資料</button>
+      </div>
+      <p id="weight-status" class="status" role="status"></p>
+      <div id="weights-table"></div>
+    </section>
+    <section id="scores">
+      <h2>步驟六　試算疾病排序</h2>
+      <p>比較原始分數、正規化分數與名次。切換情境後，表格會按同一套題目重算。</p>
+      <label for="scenario">試算情境</label>
+      <select id="scenario">
+        <option value="baseline">完整教學資料</option>
+        <option value="swap">敏感度情境：交換 C1、C2 的順位</option>
+        <option value="pending">資料缺口情境：Z02 的 C5 待查</option>
+      </select>
+      <p id="score-status" class="status" role="status"></p>
+      <div id="score-table"></div>
+      <div class="actions">
+        <button id="download" class="secondary">下載本次演練紀錄 JSON</button>
+      </div>
+    </section>
+    <section id="agent">
+      <h2>知識庫更新　檢視提案與複核</h2>
+      <p>載入預先準備的資料快照，模擬 Agent 交付的提案。按「核准演練變更」可預覽新版分數。</p>
+      <label for="proposal">選擇更新提案</label>
+      <select id="proposal"></select>
+      <div id="proposal-table"></div>
+      <div class="actions">
+        <button id="approve">核准演練變更</button>
+        <button id="revert" class="secondary">恢復舊版快照</button>
+      </div>
+      <p id="proposal-status" class="status" role="status"></p>
+    </section>
+  </main>
+  <footer><div class="page">教材版本 <span id="version"></span>　所有操作均在目前瀏覽器分頁執行</div></footer>
+</body>
+</html>
