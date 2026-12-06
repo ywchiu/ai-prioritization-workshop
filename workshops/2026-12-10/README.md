@@ -10,6 +10,7 @@
 - [步驟三候選草案與 22 案理由](step-3/)｜[防檢署承辦問卷（Word）](step-3/aphia-questionnaire.docx)｜[已勾選索資回填表（Excel）](step-3/aphia-response.xlsx)
 - [步驟四題組與缺口](step-4/)｜[準則審查問卷（Word）](step-4/step-4-questionnaire.docx)｜[10 案試填與補件（Excel）](step-4/step-4-trial.xlsx)
 - [步驟五 AHP 問卷、兩署分開投票與同 10 案權重交接](step-5/)
+- [步驟六 10 案計分、正規化、排序與逐案待補](step-6/)
 
 ## 課程時間
 
