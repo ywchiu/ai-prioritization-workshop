@@ -8,6 +8,7 @@
 - [專案執行與交付](instructor-demo/project-delivery.md)｜[防檢署填答問卷](instructor-demo/aphia-questionnaire.md)｜[動物端資料回填表](instructor-demo/aphia-response-template.csv)｜[名單檢視表](instructor-demo/aphia-shortlist-review.csv)
 - [臺灣 22 項候選公開證據](public-evidence/)｜[逐候選索資總表](public-evidence/methodology-gap-summary.csv)｜[方法學背景欄位明細](public-evidence/methodology-background.csv)｜[9/10 既有四步教材](../../materials/labs/README.md)
 - [步驟三候選草案與 22 案理由](step-3/)｜[防檢署承辦問卷（Word）](step-3/aphia-questionnaire.docx)｜[已勾選索資回填表（Excel）](step-3/aphia-response.xlsx)
+- [步驟四題組與缺口](step-4/)｜[準則審查問卷（Word）](step-4/step-4-questionnaire.docx)｜[10 案試填與補件（Excel）](step-4/step-4-trial.xlsx)
 
 ## 課程時間
 
