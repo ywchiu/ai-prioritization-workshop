@@ -10,6 +10,7 @@
 - [講師示範包](workshops/2026-12-10/instructor-demo.zip)｜[專案執行與交付](workshops/2026-12-10/instructor-demo/project-delivery.md)｜[防檢署填答問卷](workshops/2026-12-10/instructor-demo/aphia-questionnaire.md)
 - [步驟三送審草案、22 案理由及防檢署承辦檔](workshops/2026-12-10/step-3/)
 - [步驟四評選準則、10 案試填與補件問卷](workshops/2026-12-10/step-4/)
+- [步驟五 AHP 問卷、兩署投票與同 10 案權重交接](workshops/2026-12-10/step-5/)
 
 ## 2026/09/10 工作坊
 
