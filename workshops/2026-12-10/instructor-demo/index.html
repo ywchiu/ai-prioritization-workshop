@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>12/10 講師示範｜人畜共通傳染病重要性排序</title>
+  <style>
+    :root { color-scheme: light; font: 17px/1.65 system-ui, sans-serif; color: #162b34; background: #edf3f3; }
+    body { margin: 0; }
+    header, main, footer { max-width: 64rem; margin-inline: auto; padding: 1rem; }
+    header { padding-block: 1.5rem 1rem; }
+    h1, h2, h3 { line-height: 1.3; }
+    h1, h2 { margin-top: 0; }
+    header p { max-width: 57rem; }
+    nav { position: sticky; z-index: 1; top: 0; background: #12383f; }
+    nav ul { max-width: 64rem; margin: auto; padding: .65rem 1rem; display: flex; gap: .45rem 1rem; overflow-x: auto; list-style: none; }
+    nav a { color: white; white-space: nowrap; }
+    a { color: #075a69; text-underline-offset: .17em; }
+    :focus-visible { outline: 3px solid #99601a; outline-offset: 3px; }
+    section { background: white; border: 1px solid #cbdad9; border-radius: .6rem; margin: 0 0 1rem; padding: clamp(.9rem, 2.5vw, 1.5rem); scroll-margin-top: 4rem; }
+    section:target { border-left: .35rem solid #0f6971; }
+    figure { margin: 1rem 0; }
+    figure img { display: block; max-width: 100%; height: auto; border: 1px solid #d4dedc; }
+    figcaption, .meta { color: #3d565e; font-size: .95rem; }
+    .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid #d4dedc; }
+    thead { background: #e7efed; }
+    td:nth-child(n+2) { font-variant-numeric: tabular-nums; }
+    @media print {
+      nav { display: none; }
+      section { break-inside: avoid; border: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>12/10 講師示範</h1>
+    <p>從 22 案公開盤點走到可複核的排序輸入。這一頁可在沒有網路時開啟，用於對照工作台、原始匯出檔和投影片。證據快照為 2026-12-05，工作台版本 2026-12-10.6。</p>
+  </header>
+  <nav aria-label="講師切換順序">
+    <ul>
+      <li><a href="#setup">開場</a></li>
+      <li><a href="#answer">09／19 判答</a></li>
+      <li><a href="#votes">兩張 AHP 票</a></li>
+      <li><a href="#round-1">只查 19</a></li>
+      <li><a href="#round-2">加入 26</a></li>
+      <li><a href="#round-3">只查 26</a></li>
+      <li><a href="#delivery">索資與交件</a></li>
+    </ul>
+  </nav>
+  <main>
+    <section id="setup">
+      <h2>開場｜第 6 頁</h2>
+      <p>課前完整解壓教材的 <code>ohzdp-case.zip</code>，另開其中的 <code>public-evidence/review.html</code>。上課時在工作台演示操作，在本頁核對結果或切到原始截圖。</p>
+      <p>要在工作台即時重現固定數字，可課前用 <a href="replay-inputs.csv" download>22 筆篩選及 45 筆判答回填清單</a> 預先儲存，再準備兩張票。匯入清單時將候選與欄位編號設成文字，判答值由工作台依採用的公開證據填入。若上午要從空白開始示範，另開乾淨分頁。原工作台的狀態存在各自分頁內，請保留下午使用的分頁並避免重新整理。分頁遺失時，依序切換本頁的三輪截圖和 JSON。</p>
+      <p class="meta">若手邊只有本包，可於有網路時下載 <a href="https://github.com/ywchiu/ai-prioritization-workshop/blob/24e85da7a3c22599f743417fd824fea631a77bc1/workshops/2026-12-10/ohzdp-case.zip">同版離線實作包</a>，或使用隨包保存的截圖。</p>
+      <figure><img src="screenshots/ui-open.png" alt="離線工作台首頁顯示 22 個候選資料查證與查證、AHP、排序前檢查、補件交接入口"></figure>
+    </section>
+    <section id="answer">
+      <h2>先判 09／19｜第 15、20–21 頁</h2>
+      <ol>
+        <li>在「查證與篩選」選候選 09、欄位 19。食藥署公開結果是上位分類，候選分項的年度案件數與病因碼仍待補。</li>
+        <li>選「納入本輪教學查證」，填理由並按「儲存篩選」。寫好題目後選「待索資」，保留食品組窗口，按「儲存判答」。</li>
+        <li>到「補件交接」找到 09／19。課前回填清單包含 22 筆納入、19 欄的 22 筆待索資、26 欄的 4 筆採用與 18 筆待索資，以及 12／03 的待索資紀錄。12／03 隨匯出保留，三輪必查皆未選 03。</li>
+      </ol>
+      <figure><img src="screenshots/ui-answer-09.png" alt="09／19 已儲存待索資，採用現有公開證據停用，索資窗口為食藥署食品組"></figure>
+    </section>
+    <section id="votes">
+      <h2>投票與匯出｜第 31、34–42 頁</h2>
+      <p>在同一工作台點「AHP 投票」，把票數選 2。依畫面由上到下的十組配對逐票填入。切換「編輯哪一票」填第二票，最後按「計算群體權重」。</p>
+      <div class="two">
+        <table>
+          <thead><tr><th scope="col">配對</th><th scope="col">R1</th><th scope="col">R2</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">E1／E2</th><td>1/4</td><td>1/3</td></tr>
+            <tr><th scope="row">E1／E3</th><td>1/2</td><td>1/2</td></tr>
+            <tr><th scope="row">E1／E4</th><td>1/3</td><td>1/4</td></tr>
+            <tr><th scope="row">E1／E5</th><td>2</td><td>2</td></tr>
+            <tr><th scope="row">E2／E3</th><td>2</td><td>2</td></tr>
+            <tr><th scope="row">E2／E4</th><td>2</td><td>1</td></tr>
+            <tr><th scope="row">E2／E5</th><td>8</td><td>6</td></tr>
+            <tr><th scope="row">E3／E4</th><td>1/2</td><td>1/2</td></tr>
+            <tr><th scope="row">E3／E5</th><td>4</td><td>4</td></tr>
+            <tr><th scope="row">E4／E5</th><td>6</td><td>8</td></tr>
+          </tbody>
+        </table>
+        <div>
+          <p>E1 來源可回溯。E2 候選範圍相符。E3 資料期間相符。E4 統計對象與單位相符。E5 複核依據完整。</p>
+          <p>個別 CR 顯示 0.009、0.003，群體 CR 顯示 0.004。E2、E4、E3、E1、E5 的課堂試投順位權重為 5、4、3、2、1，用來練習權重計算。正式疾病計分使用核定準則與正式票表。</p>
+          <p><a href="ahp-ballots.csv" download>下載兩張試投 CSV</a>。匯入試算表時把 R1、R2 顯示值設為文字，保留 <code>1/4</code> 等倒數。</p>
+          <figure><img src="screenshots/ui-weights.png" alt="試投結果顯示兩份個別 CR、群體 CR、五項準則比例與順位權重"></figure>
+        </div>
+      </div>
+    </section>
+    <section id="round-1">
+      <h2>第一輪，只查 19｜第 46、53、55 頁</h2>
+      <p>點「排序前檢查」，保留必查欄位 19。畫面顯示暫停排序、22 案 22 格待處理，以及 AHP 權重已計算。展開檢查結果，點 09／19 可回到原欄位。</p>
+      <figure><img src="screenshots/ui-gate.png" alt="必查 19，暫停排序，22 案 22 格待處理，AHP 權重已計算"></figure>
+      <figure><img src="screenshots/ui-gate-row-09.png" alt="檢查列 09／19 待索資，窗口食藥署食品組"></figure>
+      <p><a href="receipts/01-default-19.json" target="_blank" rel="noopener">開啟第一輪實際匯出 JSON</a></p>
+    </section>
+    <section id="round-2">
+      <h2>第二輪，加入 26｜第 54、57 頁</h2>
+      <p>同一分頁保留 19。在下拉選 26「跨部門協作現況」，按「加入必查」。22 案各檢查兩欄，共 44 列，仍有 22 案、40 格阻擋。</p>
+      <figure><img src="screenshots/ui-gate-19-26.png" alt="必查 19 和 26，暫停排序，22 案 40 格待處理"></figure>
+      <p><a href="receipts/02-required-19-26.json" target="_blank" rel="noopener">開啟第二輪實際匯出 JSON</a></p>
+    </section>
+    <section id="round-3">
+      <h2>第三輪，只查 26｜第 54、55、57 頁</h2>
+      <p>點「移除 19」。18 案、18 格仍阻擋本輪。查 04／26，應看到「已記錄判答，待核對共同口徑」。到「補件交接」找 09／19，它還在待補清單。</p>
+      <figure><img src="screenshots/ui-gate-only-26.png" alt="只查 26，暫停排序，18 案 18 格待處理"></figure>
+      <p><a href="receipts/03-only-26.json" target="_blank" rel="noopener">開啟第三輪實際匯出 JSON</a></p>
+      <p class="meta">每輪可在「補件交接」填複核角色後按「下載本組查證紀錄 JSON」。本頁的三個連結會另開分頁，原檔在 <code>receipts</code> 資料夾。各輪均保存 <code>screening</code>、<code>answers</code>、<code>ahp</code> 和 <code>rankingCheck</code>，供比對及手動回填。課堂版只檢查排序條件，<code>commonDenominator</code>（該輪最高原始分）與 <code>ranks</code>（名次）均留空。即使必查欄位都有判答，仍須由工作小組複核統計口徑。</p>
+    </section>
+    <section id="delivery">
+      <h2>索資、正式評選與交件｜第 60–74 頁</h2>
+      <p>實作結束後，先定缺口優先順序、各機關的回覆欄位與期限。第一階段請防檢署確認動物端權責並回填資料。疾管署提出 10 項草案後，由防檢署檢視、必要增刪並確認最終 10 項。第二階段待正式名單與準則核定後，發出逐題判答表及正式票表，再計分和確認成果。</p>
+      <ul>
+        <li><a href="project-delivery.md">專案執行與交付規劃</a></li>
+        <li><a href="aphia-questionnaire.md">防檢署填答問卷</a>｜<a href="aphia-response-template.csv" download>動物端資料回填表</a>｜<a href="aphia-shortlist-review.csv" download>名單檢視表</a></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

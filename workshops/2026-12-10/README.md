@@ -1,9 +1,11 @@
 # 2026 年 12 月 10 日｜運用 AI 於人畜共通傳染病重要性排序機制
 
-本次接續 9/10 教材，依臺灣疾管署試行方法學走完六步。用同一份臺灣 22 個候選、30 個背景欄位的盤點，練習查證、篩選、判答、索資及排序前檢查。權重可先練習計算；下午回到上午查證的分頁，檢查共同必查欄位、記錄本輪應否暫停排序，再交接證據更新與版本。
+專案目標是交付經權責單位確認、可重算的我國人畜共通傳染病重要性排序。12/10 接續 9/10，依臺灣疾管署試行方法學，用同一份 22 個候選、30 個背景欄位的盤點驗證查證、篩選、判答、AHP 與暫停排序。課程結束時同步確認索資分工、正式名單檢視、正式題目核定及重算時程。
 
 - [下載 PowerPoint 投影片](slides.pptx)（100 頁，逐頁講稿及時間）｜[下載 PDF 投影片](slides.pdf)（投影與學員版）
 - [下載離線實作包](ohzdp-case.zip)｜[學員實作手冊](lab.md)｜[AI Agent 更新 Skill](agent/SKILL.md)
+- [下載講師示範包](instructor-demo.zip)（解壓後開啟 `instructor-demo/index.html`，依頁碼切換兩張試投、三輪 JSON 與工作台截圖）
+- [專案執行與交付](instructor-demo/project-delivery.md)｜[防檢署填答問卷](instructor-demo/aphia-questionnaire.md)｜[動物端資料回填表](instructor-demo/aphia-response-template.csv)｜[名單檢視表](instructor-demo/aphia-shortlist-review.csv)
 - [臺灣 22 項候選公開證據](public-evidence/)｜[逐候選索資總表](public-evidence/methodology-gap-summary.csv)｜[方法學背景欄位明細](public-evidence/methodology-background.csv)｜[9/10 既有四步教材](../../materials/labs/README.md)
 
 ## 課程時間

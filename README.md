@@ -1,12 +1,13 @@
-# AI 輔助人畜共通傳染病重要性排序工作坊
+# AI 輔助人畜共通傳染病重要性排序
 
 ## 2026/12/10 全天課程
 
-上午用臺灣 22 個候選的公開盤點查證、篩選與判答，再就五項證據採用準則做 AHP。下午在同一工作台檢查權重、必查欄位與暫停理由，複核官方資料並做 GitHub 版本交接。
+專案目標是完成我國人畜共通傳染病重要性排序，交付可追溯、可重算的證據與結果。12/10 用臺灣 22 個候選驗證整套操作，並安排正式名單複核、跨機關索資、問卷與結果核定。
 
 - [12/10 課程入口與議程](workshops/2026-12-10/)
 - [臺灣 22 個候選公開證據與 660 筆背景盤點](workshops/2026-12-10/public-evidence/)
 - [PowerPoint 投影片](workshops/2026-12-10/slides.pptx)｜[PDF 投影片](workshops/2026-12-10/slides.pdf)｜[離線實作包](workshops/2026-12-10/ohzdp-case.zip)
+- [講師示範包](workshops/2026-12-10/instructor-demo.zip)｜[專案執行與交付](workshops/2026-12-10/instructor-demo/project-delivery.md)｜[防檢署填答問卷](workshops/2026-12-10/instructor-demo/aphia-questionnaire.md)
 
 ## 2026/09/10 工作坊
 
