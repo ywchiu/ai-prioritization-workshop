@@ -2,10 +2,10 @@
 
 ## 2026/12/10 全天課程
 
-上午先查證臺灣 22 項候選的公開資料，再完成 AHP 標準權重。下午走完計分排序、AI Agent 知識庫更新與 GitHub 版本交接。
+上午用臺灣 22 個候選的公開盤點查證、篩選與判答，再就五項證據採用準則做 AHP。下午在同一工作台檢查權重、必查欄位與暫停理由，複核官方資料並做 GitHub 版本交接。
 
 - [12/10 課程入口與議程](workshops/2026-12-10/)
-- [臺灣候選公開證據與病例數](workshops/2026-12-10/public-evidence/)
+- [臺灣 22 個候選公開證據與 660 筆背景盤點](workshops/2026-12-10/public-evidence/)
 - [PowerPoint 投影片](workshops/2026-12-10/slides.pptx)｜[PDF 投影片](workshops/2026-12-10/slides.pdf)｜[離線實作包](workshops/2026-12-10/ohzdp-case.zip)
 
 ## 2026/09/10 工作坊

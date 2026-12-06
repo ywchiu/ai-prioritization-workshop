@@ -4,6 +4,7 @@ const byId = id => document.getElementById(id);
 const snapshot = publicEvidenceSnapshot;
 const screening = new Map();
 const answers = new Map();
+const requiredFields = new Set(["19"]);
 const adopt = "採用現有公開證據";
 const internal = "轉權責單位內部審查";
 
@@ -98,9 +99,9 @@ function jumpTo(id, field) {
   byId("field").focus();
 }
 
-function rankingCheck() {
-  const fieldId = byId("required-field").value;
-  const rows = [...byId("candidate").options].map(({ value: candidateId }) => {
+function rankingCheck(weights) {
+  const fieldIds = [...requiredFields].sort();
+  const rows = [...byId("candidate").options].flatMap(({ value: candidateId }) => fieldIds.map(fieldId => {
     const decision = screening.get(candidateId)?.decision;
     const answer = answers.get(candidateId + "/" + fieldId);
     const row = { candidateId, fieldId, answerValue: null, blocking: true };
@@ -115,18 +116,44 @@ function rankingCheck() {
     }
     return { ...row, status: "已記錄判答，待核對共同口徑",
       answerValue: answer.answerValue, blocking: false };
-  });
-  const hasAnswers = rows.some(row => row.answerValue !== null);
-  const needsReview = rows.filter(row => row.blocking).length;
-  const status = needsReview ? "暫停排序"
-    : hasAnswers ? "課堂紀錄齊備，送工作小組複核" : "暫停排序，本輪無納入候選";
-  return { fieldId, needsReview, status, commonDenominator: null, ranks: null, rows };
+  }));
+  const needsReview = new Set(rows.filter(row => row.blocking).map(row => row.candidateId)).size;
+  const blockers = [];
+  if (!fieldIds.length) blockers.push("請至少設定一個共同必查欄位");
+  if (!weights.rankWeights) blockers.push("本輪 AHP 權重尚未完成");
+  if (needsReview) blockers.push(needsReview + " 個候選的範圍或必要判答待處理");
+  if (fieldIds.length && !needsReview && !rows.some(row => row.answerValue !== null)) {
+    blockers.push("本輪無納入候選");
+  }
+  return {
+    fieldIds, needsReview, blockers, weightStatus: weights.rankWeights ? "已計算" : "待完成",
+    status: blockers.length ? "暫停排序" : "課堂紀錄齊備，送工作小組複核",
+    commonDenominator: null, ranks: null, rows
+  };
+}
+
+function showRequiredFields() {
+  const list = byId("required-fields");
+  list.replaceChildren();
+  for (const field of [...requiredFields].sort()) {
+    const entry = node("li", field + " " + snapshot.fields[field][1] + " ");
+    const button = node("button", "移除 " + field);
+    button.type = "button";
+    button.className = "secondary";
+    button.addEventListener("click", () => {
+      requiredFields.delete(field);
+      showRequiredFields();
+      showRankingCheck();
+      byId("required-field").focus();
+    });
+    entry.append(button);
+    list.append(entry);
+  }
 }
 
 function showRankingCheck() {
-  const check = rankingCheck();
-  byId("ranking-status").textContent = check.status + "。有 " + check.needsReview
-    + " 個候選有範圍或必要判答待處理。";
+  const check = rankingCheck(readWeights());
+  byId("ranking-status").textContent = [check.status, ...check.blockers].join("。") + "。";
   const list = byId("ranking-rows");
   list.replaceChildren();
   for (const row of check.rows) {
@@ -174,9 +201,15 @@ for (const [id, [domain, label]] of Object.entries(snapshot.fields).sort(([a], [
 byId("candidate").value = "01";
 byId("field").value = "03";
 byId("required-field").value = "19";
+byId("version").textContent = workshopVersion;
+const readWeights = initEvidenceWeights(showRankingCheck);
 byId("candidate").addEventListener("change", showCandidate);
 byId("field").addEventListener("change", showField);
-byId("required-field").addEventListener("change", showRankingCheck);
+byId("add-required").addEventListener("click", () => {
+  requiredFields.add(byId("required-field").value);
+  showRequiredFields();
+  showRankingCheck();
+});
 
 byId("screen").addEventListener("submit", event => {
   event.preventDefault();
@@ -221,14 +254,16 @@ byId("download-review").addEventListener("click", () => {
     status.textContent = "請填寫複核者角色或小組，並至少儲存一筆篩選紀錄。";
     return;
   }
+  const ahp = readWeights();
   const receipt = {
-    workshopVersion: "2026-12-10.3", evidenceDate: snapshot.asOf, reviewer,
+    workshopVersion, evidenceDate: snapshot.asOf, reviewer,
     exportedAt: new Date().toISOString(),
     screening: [...screening.values()].sort((a, b) => a.candidateId.localeCompare(b.candidateId)),
     answers: sortedAnswers().map(answer => ({
       ...answer, active: !screening.get(answer.candidateId).decision.startsWith("排除")
     })),
-    rankingCheck: rankingCheck()
+    ahp,
+    rankingCheck: rankingCheck(ahp)
   };
   const url = URL.createObjectURL(new Blob([JSON.stringify(receipt, null, 2)], { type: "application/json" }));
   const link = node("a", "");
@@ -241,4 +276,5 @@ byId("download-review").addEventListener("click", () => {
 
 showCandidate();
 showQueue();
+showRequiredFields();
 showRankingCheck();

@@ -50,56 +50,7 @@ const workshopModel = (() => {
     return { ...group, matrix, votersCR, ranks };
   }
 
-  function optionScore(criterion, answer) {
-    if (!Number.isInteger(answer) || !Object.hasOwn(criterion.options, answer)) {
-      throw new Error(`${criterion.id} 的判答超出可用選項。`);
-    }
-    const options = Object.keys(criterion.options);
-    return options.length === 2 ? answer : answer / options.length;
-  }
-
-  function score(data, evidence, ranks) {
-    if (!ranks || [...ranks].sort().join(",") !== "1,2,3,4,5") {
-      throw new Error("五個順位權重必須各用一次 1 至 5。");
-    }
-    const included = data.candidates.filter(item => item.decision === "納入");
-    const rows = included.map(item => {
-      const answers = evidence[item.id];
-      if (!answers || answers.length !== data.criteria.length) throw new Error(`${item.id} 的判答表不完整。`);
-      const points = data.criteria.map((criterion, index) =>
-        answers[index] === null ? null : optionScore(criterion, answers[index]) * ranks[index]);
-      const raw = points.includes(null) ? null : points.reduce((sum, value) => sum + value, 0);
-      return { id: item.id, name: item.name, answers, points, raw, normalized: null, place: null };
-    });
-    if (rows.some(row => row.raw === null)) return { status: "pending", rows };
-    const max = Math.max(...rows.map(row => row.raw));
-    if (max <= 0) return { status: "no-positive-maximum", rows };
-    rows.sort((a, b) => Math.abs(b.raw - a.raw) <= tolerance ? a.id.localeCompare(b.id) : b.raw - a.raw);
-    rows.forEach((row, index) => {
-      row.normalized = row.raw / max;
-      row.place = index && Math.abs(row.raw - rows[index - 1].raw) <= tolerance ? rows[index - 1].place : index + 1;
-    });
-    return { status: "ranked", max, rows };
-  }
-
-  function reviewProposal(data, proposal, approve = false) {
-    const index = data.criteria.findIndex(item => item.id === proposal.criterion);
-    const original = data.snapshot.evidence[proposal.candidate];
-    if (!original || index < 0) return { status: "unknown-field" };
-    if (proposal.scope !== data.snapshot.scope) return { status: "scope-mismatch" };
-    if (!proposal.id || !proposal.excerpt?.trim() || !/^\d{4}-\d{2}-\d{2}$/.test(proposal.published) ||
-        proposal.published <= data.snapshot.published) return { status: "invalid-source" };
-    if (proposal.before !== original[index]) return { status: "stale-baseline" };
-    if (proposal.after === null) return { status: "missing-evidence" };
-    optionScore(data.criteria[index], proposal.after);
-    if (proposal.after === original[index]) return { status: "unchanged" };
-    if (!approve) return { status: "review-required" };
-    const answers = original.slice();
-    answers[index] = proposal.after;
-    return { status: "approved-for-demo", evidence: { ...data.snapshot.evidence, [proposal.candidate]: answers } };
-  }
-
-  return { pairs, matrixFromVotes, ahp, groupWeights, score, reviewProposal };
+  return { pairs, matrixFromVotes, ahp, groupWeights };
 })();
 
 if (typeof module !== "undefined") module.exports = workshopModel;

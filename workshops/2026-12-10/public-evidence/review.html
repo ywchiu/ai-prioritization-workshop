@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>22 個候選資料查證｜12/10 工作坊</title>
   <link rel="stylesheet" href="../case/style.css">
+  <script defer src="../case/data.js"></script>
+  <script defer src="../case/model.js"></script>
+  <script defer src="../case/workbench.js"></script>
   <script defer src="review-data.js"></script>
   <script defer src="review.js"></script>
 </head>
@@ -16,9 +19,9 @@
       <p>以同一份盤點查證、篩選、判答，再檢查排序前的資料條件。</p>
       <nav aria-label="實作步驟">
         <a href="#evidence">查證與篩選</a>
+        <a href="#weights">AHP 投票</a>
         <a href="#ranking-check">排序前檢查</a>
         <a href="#handoff">補件交接</a>
-        <a href="../case/index.html#weights" target="_blank" rel="noopener">另開權重公式練習</a>
         <a href="methodology-background.csv" download>下載 660 格 CSV</a>
       </nav>
     </div>
@@ -74,13 +77,28 @@
       </form>
       <p id="status" class="status" role="status"></p>
     </section>
+    <section id="weights">
+      <h2>步驟五　用這批盤點的證據採用準則投票</h2>
+      <p>由小組用五項準則比較採用一筆證據時的考量。左側較重要填 2–9，右側較重要填 1/2–1/9，同等重要填 1。</p>
+      <label for="voter-count">本組要合併的票數</label>
+      <select id="voter-count"><option>1</option><option>2</option><option>3</option></select>
+      <label for="voter">編輯哪一票</label>
+      <select id="voter"></select>
+      <div id="vote-controls"></div>
+      <div class="actions"><button id="compute" type="button">計算群體權重</button></div>
+      <p id="weight-status" class="status" role="status"></p>
+      <ul id="weights-table"></ul>
+      <p>本頁權重用於討論證據採用。完成後直接接續 <a href="#ranking-check">排序前檢查</a>。</p>
+    </section>
     <section id="ranking-check">
-      <h2>步驟五至六　用原盤點檢查是否該暫停排序</h2>
-      <p>小組先練習投票、核對 CR，再回來檢查同一份臺灣候選紀錄。權重準備與資料查證可以並行。這裡每輪指定一個共同必查欄位，正式評選須逐一核對核定題目。</p>
+      <h2>步驟六　用原盤點檢查是否該暫停排序</h2>
+      <p>權重與判答留在同一分頁。選擇本輪的共同必查欄位。正式評選仍須逐一核對核定題目。</p>
       <label for="required-field">本輪教學的共同必查欄位</label>
       <select id="required-field"></select>
+      <button id="add-required" type="button">加入必查</button>
+      <ul id="required-fields"></ul>
       <p id="ranking-status" class="status" role="status"></p>
-      <p>尚未篩選、範圍待確認、必查欄位未判答或待補，都會暫停本輪。已依本輪範圍排除的候選保留決議，其他欄位的缺口繼續列在補件區。</p>
+      <p>尚未完成 AHP、尚未篩選、範圍待確認、必查欄位未判答或待補，都會暫停本輪。已依本輪範圍排除的候選保留決議，其他欄位的缺口繼續列在補件區。</p>
       <details>
         <summary>查看 22 個候選的檢查結果</summary>
         <ul id="ranking-rows"></ul>
@@ -99,6 +117,6 @@
       <p id="download-status" class="status" role="status"></p>
     </section>
   </main>
-  <footer><div class="page">教材版本 2026-12-10.3　紀錄存在目前分頁，離開前請下載</div></footer>
+  <footer><div class="page">教材版本 <span id="version"></span>　紀錄存在目前分頁，離開前請下載</div></footer>
 </body>
 </html>
