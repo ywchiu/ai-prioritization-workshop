@@ -61,13 +61,14 @@
           <label class="form-label" for="question">題目</label>
           <input id="question" maxlength="200" required>
           <label class="form-label" for="disposition">判答狀態</label>
-          <select id="disposition" required>
+          <select id="disposition" aria-describedby="adoption-hint" required>
             <option value="">請選擇</option>
             <option>採用現有公開證據</option>
             <option>待索資</option>
             <option>待確認量測定義</option>
             <option>轉權責單位內部審查</option>
           </select>
+          <p id="adoption-hint"></p>
           <label class="form-label" for="answerReason">採用理由／缺口與所需資料</label>
           <textarea id="answerReason" rows="3" maxlength="1200" required></textarea>
           <label class="form-label" for="owner">索資窗口（待補時必填）</label>

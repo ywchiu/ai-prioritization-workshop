@@ -7,6 +7,11 @@ const answers = new Map();
 const requiredFields = new Set(["19"]);
 const adopt = "採用現有公開證據";
 const internal = "轉權責單位內部審查";
+const adoptionRequired = "只有「已核實」且有公開值的資料可採用。";
+
+function canAdoptEvidence([status, value]) {
+  return status === "已核實" && value.trim() !== "";
+}
 
 function node(tag, value) {
   const element = document.createElement(tag);
@@ -74,9 +79,14 @@ function showField() {
   byId("disposition").value = saved?.disposition ?? "";
   byId("answerReason").value = saved?.reason ?? "";
   byId("owner").value = saved?.owner ?? owner;
-  byId("disposition").options[1].disabled = !value;
+  const eligible = canAdoptEvidence(row);
+  byId("adoption-hint").textContent = eligible
+    ? "本欄已有核實值。請核對題目的對象、期間與單位，再決定是否採用。"
+    : adoptionRequired + " 現有佐證仍可查閱，待補的判答值留空。";
   for (const option of byId("disposition").options) {
-    if (option.value && option.value !== adopt) {
+    if (option.value === adopt) {
+      option.disabled = !eligible;
+    } else if (option.value) {
       option.disabled = status === "由權責單位內部審查" && option.value !== internal;
     }
   }
@@ -233,6 +243,10 @@ byId("answer").addEventListener("submit", event => {
   const reason = byId("answerReason").value.trim();
   const owner = byId("owner").value.trim();
   const disposition = byId("disposition").value;
+  if (disposition === adopt && !canAdoptEvidence(row)) {
+    showField();
+    return showStatus(adoptionRequired + " 請先記錄缺口。", true);
+  }
   if (!question || !reason || (disposition !== adopt && !owner)) {
     return showStatus("請填題目、理由及待補資料的窗口。", true);
   }

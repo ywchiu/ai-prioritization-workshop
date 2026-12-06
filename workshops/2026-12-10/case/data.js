@@ -1,6 +1,6 @@
 "use strict";
 
-const workshopVersion = "2026-12-10.4";
+const workshopVersion = "2026-12-10.5";
 const evidenceCriteria = [
   { id: "E1", name: "來源可回溯" },
   { id: "E2", name: "候選範圍相符" },
