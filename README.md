@@ -8,6 +8,7 @@
 - [臺灣 22 個候選公開證據與 660 筆背景盤點](workshops/2026-12-10/public-evidence/)
 - [PowerPoint 投影片](workshops/2026-12-10/slides.pptx)｜[PDF 投影片](workshops/2026-12-10/slides.pdf)｜[離線實作包](workshops/2026-12-10/ohzdp-case.zip)
 - [講師示範包](workshops/2026-12-10/instructor-demo.zip)｜[專案執行與交付](workshops/2026-12-10/instructor-demo/project-delivery.md)｜[防檢署填答問卷](workshops/2026-12-10/instructor-demo/aphia-questionnaire.md)
+- [步驟三送審草案、22 案理由及防檢署承辦檔](workshops/2026-12-10/step-3/)
 
 ## 2026/09/10 工作坊
 
