@@ -82,7 +82,7 @@ function showField() {
   const eligible = canAdoptEvidence(row);
   byId("adoption-hint").textContent = eligible
     ? "本欄已有核實值。請核對題目的對象、期間與單位，再決定是否採用。"
-    : adoptionRequired + " 現有佐證仍可查閱，待補的判答值留空。";
+    : "「採用現有公開證據」已停用。現有佐證仍可查閱，待補的判答值留空。";
   for (const option of byId("disposition").options) {
     if (option.value === adopt) {
       option.disabled = !eligible;
@@ -127,16 +127,18 @@ function rankingCheck(weights) {
     return { ...row, status: "已記錄判答，待核對共同口徑",
       answerValue: answer.answerValue, blocking: false };
   }));
-  const needsReview = new Set(rows.filter(row => row.blocking).map(row => row.candidateId)).size;
+  const blockingRows = rows.filter(row => row.blocking);
+  const needsReview = new Set(blockingRows.map(row => row.candidateId)).size;
+  const blockingCells = blockingRows.length;
   const blockers = [];
   if (!fieldIds.length) blockers.push("請至少設定一個共同必查欄位");
   if (!weights.rankWeights) blockers.push("本輪 AHP 權重尚未完成");
-  if (needsReview) blockers.push(needsReview + " 個候選的範圍或必要判答待處理");
+  if (needsReview) blockers.push(needsReview + " 個候選的範圍或必要判答待處理（" + blockingCells + " 格）");
   if (fieldIds.length && !needsReview && !rows.some(row => row.answerValue !== null)) {
     blockers.push("本輪無納入候選");
   }
   return {
-    fieldIds, needsReview, blockers, weightStatus: weights.rankWeights ? "已計算" : "待完成",
+    fieldIds, needsReview, blockingCells, blockers, weightStatus: weights.rankWeights ? "已計算" : "待完成",
     status: blockers.length ? "暫停排序" : "課堂紀錄齊備，送工作小組複核",
     commonDenominator: null, ranks: null, rows
   };
@@ -163,7 +165,9 @@ function showRequiredFields() {
 
 function showRankingCheck() {
   const check = rankingCheck(readWeights());
-  byId("ranking-status").textContent = [check.status, ...check.blockers].join("。") + "。";
+  const messages = [check.status, ...check.blockers];
+  if (check.weightStatus === "已計算") messages.push("AHP 權重已計算");
+  byId("ranking-status").textContent = messages.join("。") + "。";
   const list = byId("ranking-rows");
   list.replaceChildren();
   for (const row of check.rows) {
