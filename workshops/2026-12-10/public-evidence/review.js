@@ -91,6 +91,56 @@ function sortedAnswers() {
   return [...answers.values()].sort((a, b) => a.key.localeCompare(b.key));
 }
 
+function jumpTo(id, field) {
+  byId("candidate").value = id;
+  byId("field").value = field;
+  showCandidate();
+  byId("field").focus();
+}
+
+function rankingCheck() {
+  const fieldId = byId("required-field").value;
+  const rows = [...byId("candidate").options].map(({ value: candidateId }) => {
+    const decision = screening.get(candidateId)?.decision;
+    const answer = answers.get(candidateId + "/" + fieldId);
+    const row = { candidateId, fieldId, answerValue: null, blocking: true };
+    if (!decision) return { ...row, status: "尚未篩選" };
+    if (decision.startsWith("排除")) {
+      return { ...row, status: "有篩選理由，排除於本輪", blocking: false };
+    }
+    if (decision.startsWith("暫緩")) return { ...row, status: "候選範圍待確認" };
+    if (!answer) return { ...row, status: "共同必查欄位尚未判答" };
+    if (answer.answerValue === null) {
+      return { ...row, status: answer.disposition, reason: answer.reason, owner: answer.owner };
+    }
+    return { ...row, status: "已記錄判答，待核對共同口徑",
+      answerValue: answer.answerValue, blocking: false };
+  });
+  const hasAnswers = rows.some(row => row.answerValue !== null);
+  const needsReview = rows.filter(row => row.blocking).length;
+  const status = needsReview ? "暫停排序"
+    : hasAnswers ? "課堂紀錄齊備，送工作小組複核" : "暫停排序，本輪無納入候選";
+  return { fieldId, needsReview, status, commonDenominator: null, ranks: null, rows };
+}
+
+function showRankingCheck() {
+  const check = rankingCheck();
+  byId("ranking-status").textContent = check.status + "。有 " + check.needsReview
+    + " 個候選有範圍或必要判答待處理。";
+  const list = byId("ranking-rows");
+  list.replaceChildren();
+  for (const row of check.rows) {
+    const button = node("button", [row.candidateId + "/" + row.fieldId, row.status, row.owner]
+      .filter(Boolean).join(" ／ "));
+    button.type = "button";
+    button.className = "secondary";
+    button.addEventListener("click", () => jumpTo(row.candidateId, row.fieldId));
+    const entry = node("li", "");
+    entry.append(button);
+    list.append(entry);
+  }
+}
+
 function showQueue() {
   const pending = sortedAnswers().filter(item =>
     item.disposition !== adopt && !screening.get(item.candidateId).decision.startsWith("排除"));
@@ -105,12 +155,7 @@ function showQueue() {
     const button = node("button", label);
     button.type = "button";
     button.className = "secondary";
-    button.addEventListener("click", () => {
-      byId("candidate").value = item.candidateId;
-      byId("field").value = item.fieldId;
-      showCandidate();
-      byId("field").focus();
-    });
+    button.addEventListener("click", () => jumpTo(item.candidateId, item.fieldId));
     const entry = node("li", "");
     entry.append(button);
     list.append(entry);
@@ -124,11 +169,14 @@ for (const [id, candidate] of Object.entries(snapshot.candidates).sort(([a], [b]
 }
 for (const [id, [domain, label]] of Object.entries(snapshot.fields).sort(([a], [b]) => a.localeCompare(b))) {
   addOption(byId("field"), id, id + "　" + domain + "／" + label);
+  addOption(byId("required-field"), id, id + "　" + domain + "／" + label);
 }
 byId("candidate").value = "01";
 byId("field").value = "03";
+byId("required-field").value = "19";
 byId("candidate").addEventListener("change", showCandidate);
 byId("field").addEventListener("change", showField);
+byId("required-field").addEventListener("change", showRankingCheck);
 
 byId("screen").addEventListener("submit", event => {
   event.preventDefault();
@@ -137,6 +185,7 @@ byId("screen").addEventListener("submit", event => {
   if (!reason) return showStatus("請填寫篩選理由。", true);
   screening.set(id, { candidateId: id, fieldId: field, decision: byId("decision").value, reason });
   showQueue();
+  showRankingCheck();
   showStatus("已儲存候選 " + id + " 的篩選紀錄。");
 });
 
@@ -161,6 +210,7 @@ byId("answer").addEventListener("submit", event => {
   });
   showCandidate();
   showQueue();
+  showRankingCheck();
   showStatus("已儲存 " + key + " 的判答。");
 });
 
@@ -172,12 +222,13 @@ byId("download-review").addEventListener("click", () => {
     return;
   }
   const receipt = {
-    workshopVersion: "2026-12-10.2", evidenceDate: snapshot.asOf, reviewer,
+    workshopVersion: "2026-12-10.3", evidenceDate: snapshot.asOf, reviewer,
     exportedAt: new Date().toISOString(),
     screening: [...screening.values()].sort((a, b) => a.candidateId.localeCompare(b.candidateId)),
     answers: sortedAnswers().map(answer => ({
       ...answer, active: !screening.get(answer.candidateId).decision.startsWith("排除")
-    }))
+    })),
+    rankingCheck: rankingCheck()
   };
   const url = URL.createObjectURL(new Blob([JSON.stringify(receipt, null, 2)], { type: "application/json" }));
   const link = node("a", "");
@@ -190,3 +241,4 @@ byId("download-review").addEventListener("click", () => {
 
 showCandidate();
 showQueue();
+showRankingCheck();

@@ -13,11 +13,12 @@
     <div class="page">
       <p class="eyebrow">2026.12.10　人畜共通工作坊</p>
       <h1>22 個候選資料查證</h1>
-      <p>練習審查公開證據、記下課堂篩選決定，再把待補項目交給下一組。</p>
+      <p>以同一份盤點查證、篩選、判答，再檢查排序前的資料條件。</p>
       <nav aria-label="實作步驟">
         <a href="#evidence">查證與篩選</a>
+        <a href="#ranking-check">排序前檢查</a>
         <a href="#handoff">補件交接</a>
-        <a href="../case/index.html#weights">權重與排序練習</a>
+        <a href="../case/index.html#weights" target="_blank" rel="noopener">另開權重公式練習</a>
         <a href="methodology-background.csv" download>下載 660 格 CSV</a>
       </nav>
     </div>
@@ -73,6 +74,19 @@
       </form>
       <p id="status" class="status" role="status"></p>
     </section>
+    <section id="ranking-check">
+      <h2>步驟五至六　用原盤點檢查是否該暫停排序</h2>
+      <p>小組先練習投票、核對 CR，再回來檢查同一份臺灣候選紀錄。權重準備與資料查證可以並行。這裡每輪指定一個共同必查欄位，正式評選須逐一核對核定題目。</p>
+      <label for="required-field">本輪教學的共同必查欄位</label>
+      <select id="required-field"></select>
+      <p id="ranking-status" class="status" role="status"></p>
+      <p>尚未篩選、範圍待確認、必查欄位未判答或待補，都會暫停本輪。已依本輪範圍排除的候選保留決議，其他欄位的缺口繼續列在補件區。</p>
+      <details>
+        <summary>查看 22 個候選的檢查結果</summary>
+        <ul id="ranking-rows"></ul>
+      </details>
+      <p>通過這一輪課堂檢查後，將紀錄送工作小組核對共同口徑與正式輸入。共同分母與名次在此工作台維持空值。</p>
+    </section>
     <section id="handoff">
       <h2>按欄位交接待補資料</h2>
       <p>本組新增的待補筆數會隨判答更新。預設以候選編號、欄位編號排列。</p>
@@ -81,11 +95,10 @@
       <input id="reviewer" maxlength="100" placeholder="例如：第 2 組資料複核">
       <div class="actions">
         <button id="download-review" type="button">下載本組查證紀錄 JSON</button>
-        <a href="../case/index.html#weights">前往權重與排序練習</a>
       </div>
       <p id="download-status" class="status" role="status"></p>
     </section>
   </main>
-  <footer><div class="page">教材版本 2026-12-10.2　紀錄存在目前分頁，離開前請下載</div></footer>
+  <footer><div class="page">教材版本 2026-12-10.3　紀錄存在目前分頁，離開前請下載</div></footer>
 </body>
 </html>
