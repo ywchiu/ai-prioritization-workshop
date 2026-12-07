@@ -1,0 +1,30 @@
+{
+  "candidate_id": "09",
+  "field_id": "19",
+  "scope": "臺灣，食物中毒事件件數",
+  "period": "2024–2025，各年度分列",
+  "role": "AI 摘錄提案，待人工複核",
+  "question": "食藥署能否按指定病因碼分列 2024、2025 年本候選的通報事件數？",
+  "previous_value": null,
+  "source": [
+    {
+      "year": 2024,
+      "published_on": null,
+      "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638906793326636642&type=4#page=2",
+      "location": "表二，病原性大腸桿菌列",
+      "excerpt": "病原性大腸桿菌；24 件、174 人（原表欄位摘錄）"
+    },
+    {
+      "year": 2025,
+      "published_on": null,
+      "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f639117646086696727&type=4#page=2",
+      "location": "表二，病原性大腸桿菌列",
+      "excerpt": "病原性大腸桿菌；3 件、8 人（原表欄位摘錄）"
+    }
+  ],
+  "status": "missing_evidence",
+  "proposed_value": null,
+  "reason": "兩年原表為病原性大腸桿菌上位病因，無法分辨候選所指分項；件數與人數也不可互代。",
+  "owner": "食藥署食品組",
+  "request": "請分列 2024、2025 年該候選的事件件數及病因碼，並提供分類定義與公開依據。"
+}

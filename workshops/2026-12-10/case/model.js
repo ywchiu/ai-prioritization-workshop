@@ -43,7 +43,7 @@ const workshopModel = (() => {
     const order = group.weights.map((weight, index) => ({ weight, index }))
       .sort((a, b) => b.weight - a.weight);
     if (order.some((entry, index) => index && Math.abs(entry.weight - order[index - 1].weight) < tolerance)) {
-      throw new Error("群體權重同順位，請記錄共識規則並處理後再計分。");
+      return { ...group, matrix, votersCR, ranks: null };
     }
     const ranks = Array(5);
     order.forEach((entry, index) => { ranks[entry.index] = 5 - index; });

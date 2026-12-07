@@ -13,6 +13,35 @@ function canAdoptEvidence([status, value]) {
   return status === "已核實" && value.trim() !== "";
 }
 
+const scopeChecks = ["scope-candidate", "scope-period", "scope-unit"];
+
+function scopeIssue(row, question) {
+  if (!canAdoptEvidence(row)) return adoptionRequired;
+  if (!question.trim()) return "請先填題目，再對照本列來源。";
+  const years = value => value.match(/(?<!\d)(?:19|20)\d{2}(?!\d)/g) ?? [];
+  const evidenceYears = [...new Set(years(row[3]))];
+  const askedYears = [...new Set(years(question))];
+  if (evidenceYears.length === 1 && askedYears.some(year => year !== evidenceYears[0])) {
+    return "題目指定的年份超出本列證據期間。請更正題目或選待索資。";
+  }
+  if (!scopeChecks.every(id => byId(id).checked)) return "核對候選及對象、期間與地區、定義與單位後，才可採用。";
+  return "";
+}
+
+function updateAdoption(row) {
+  const allowed = canAdoptEvidence(row);
+  byId("scope-checks").disabled = !allowed;
+  byId("scope-checks").hidden = !allowed;
+  const issue = scopeIssue(row, byId("question").value);
+  const list = byId("disposition");
+  const option = [...list.options].find(option => option.value === adopt);
+  option.disabled = Boolean(issue);
+  if (option.disabled && list.value === adopt) list.value = "";
+  byId("adoption-hint").textContent = allowed
+    ? (issue || "已核對口徑。請留下本題採用理由。")
+    : "「採用現有公開證據」已停用。現有佐證仍可查閱，待補的判答值留空。";
+}
+
 function node(tag, value) {
   const element = document.createElement(tag);
   element.textContent = value;
@@ -79,17 +108,13 @@ function showField() {
   byId("disposition").value = saved?.disposition ?? "";
   byId("answerReason").value = saved?.reason ?? "";
   byId("owner").value = saved?.owner ?? owner;
-  const eligible = canAdoptEvidence(row);
-  byId("adoption-hint").textContent = eligible
-    ? "本欄已有核實值。請核對題目的對象、期間與單位，再決定是否採用。"
-    : "「採用現有公開證據」已停用。現有佐證仍可查閱，待補的判答值留空。";
+  for (const code of scopeChecks) byId(code).checked = saved?.scopeConfirmed === true;
   for (const option of byId("disposition").options) {
-    if (option.value === adopt) {
-      option.disabled = !eligible;
-    } else if (option.value) {
+    if (option.value && option.value !== adopt) {
       option.disabled = status === "由權責單位內部審查" && option.value !== internal;
     }
   }
+  updateAdoption(row);
   showStatus("已開啟 " + key + "「" + snapshot.fields[field][1] + "」。");
 }
 
@@ -132,7 +157,7 @@ function rankingCheck(weights) {
   const blockingCells = blockingRows.length;
   const blockers = [];
   if (!fieldIds.length) blockers.push("請至少設定一個共同必查欄位");
-  if (!weights.rankWeights) blockers.push("本輪 AHP 權重尚未完成");
+  if (!weights.rankWeights) blockers.push(weights.proportions ? "準則權重同順位，順位權重待議" : "本輪 AHP 權重尚未完成");
   if (needsReview) blockers.push(needsReview + " 個候選的範圍或必要判答待處理（" + blockingCells + " 格）");
   if (fieldIds.length && !needsReview && !rows.some(row => row.answerValue !== null)) {
     blockers.push("本輪無納入候選");
@@ -219,6 +244,11 @@ byId("version").textContent = workshopVersion;
 const readWeights = initEvidenceWeights(showRankingCheck);
 byId("candidate").addEventListener("change", showCandidate);
 byId("field").addEventListener("change", showField);
+byId("question").addEventListener("input", () => {
+  for (const code of scopeChecks) byId(code).checked = false;
+  updateAdoption(selection().row);
+});
+for (const code of scopeChecks) byId(code).addEventListener("change", () => updateAdoption(selection().row));
 byId("add-required").addEventListener("click", () => {
   requiredFields.add(byId("required-field").value);
   showRequiredFields();
@@ -247,9 +277,12 @@ byId("answer").addEventListener("submit", event => {
   const reason = byId("answerReason").value.trim();
   const owner = byId("owner").value.trim();
   const disposition = byId("disposition").value;
-  if (disposition === adopt && !canAdoptEvidence(row)) {
-    showField();
-    return showStatus(adoptionRequired + " 請先記錄缺口。", true);
+  if (disposition === adopt) {
+    const issue = scopeIssue(row, question);
+    if (issue) {
+      updateAdoption(row);
+      return showStatus(issue, true);
+    }
   }
   if (!question || !reason || (disposition !== adopt && !owner)) {
     return showStatus("請填題目、理由及待補資料的窗口。", true);
@@ -257,6 +290,7 @@ byId("answer").addEventListener("submit", event => {
   answers.set(key, {
     key, candidateId: id, fieldId: field, question, disposition, reason, owner,
     limits: row[5], source: row[4], evidenceStatus: row[0], evidencePeriod: row[3], evidenceScope: row[2],
+    scopeConfirmed: disposition === adopt,
     answerValue: disposition === adopt ? row[1] : null
   });
   showCandidate();

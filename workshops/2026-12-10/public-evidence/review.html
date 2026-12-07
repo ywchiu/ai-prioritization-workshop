@@ -60,6 +60,12 @@
           <legend id="answer-target">判答紀錄</legend>
           <label class="form-label" for="question">題目</label>
           <input id="question" maxlength="200" required>
+          <fieldset id="scope-checks">
+            <legend>採用前逐項核對</legend>
+            <label><input type="checkbox" id="scope-candidate"> 候選及對象相符</label>
+            <label><input type="checkbox" id="scope-period"> 期間與地區相符</label>
+            <label><input type="checkbox" id="scope-unit"> 定義與單位相符</label>
+          </fieldset>
           <label class="form-label" for="disposition">判答狀態</label>
           <select id="disposition" aria-describedby="adoption-hint" required>
             <option value="">請選擇</option>

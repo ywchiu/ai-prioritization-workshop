@@ -1,8 +1,8 @@
 {
-  "workshopVersion": "2026-12-10.6",
+  "workshopVersion": "2026-12-10.7",
   "evidenceDate": "2026-12-05",
   "reviewer": "教材離線驗收（兩份試投）",
-  "exportedAt": "2026-12-06T06:53:00.292Z",
+  "exportedAt": "2026-12-07T06:28:41.043Z",
   "screening": [
     {
       "candidateId": "01",
@@ -151,6 +151,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "2024–2025",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -167,6 +168,7 @@
       "evidenceStatus": "已核實",
       "evidencePeriod": "2026-02-10",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": true,
       "answerValue": "疾管署與防檢署在同一官方公告說明聯合因應",
       "active": true
     },
@@ -183,6 +185,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "2024–2025",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -199,6 +202,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -215,6 +219,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "2024–2025",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -231,6 +236,7 @@
       "evidenceStatus": "有公開佐證，仍缺原定口徑",
       "evidencePeriod": "2024",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -247,6 +253,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "2024–2025",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -263,6 +270,7 @@
       "evidenceStatus": "已核實",
       "evidencePeriod": "2026",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": true,
       "answerValue": "疾管署、防檢署、環境管理署與臺南市政府參與聯合演練",
       "active": true
     },
@@ -279,6 +287,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "2024–2025",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -295,6 +304,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -311,6 +321,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "2024–2025",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -327,6 +338,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -343,6 +355,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "2024–2025",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -359,6 +372,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -375,6 +389,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "2024–2025",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -391,6 +406,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -407,6 +423,7 @@
       "evidenceStatus": "有公開佐證，仍缺原定口徑",
       "evidencePeriod": "2024–2025",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -423,6 +440,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -439,6 +457,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "2024–2025",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -455,6 +474,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -471,6 +491,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "2024–2025",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -487,6 +508,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -503,6 +525,7 @@
       "evidenceStatus": "有公開佐證，仍缺原定口徑",
       "evidencePeriod": "2008–2020；2025 年報已核對",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -519,6 +542,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "2024–2025",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -535,6 +559,7 @@
       "evidenceStatus": "已核實",
       "evidencePeriod": "截至 2026-12-05",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": true,
       "answerValue": "疾管署公開問答列出衛生與動物防疫機關通報與分工",
       "active": true
     },
@@ -551,6 +576,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "2024–2025",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -567,6 +593,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -583,6 +610,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "2024–2025",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -599,6 +627,7 @@
       "evidenceStatus": "有公開佐證，仍缺原定口徑",
       "evidencePeriod": "2025",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -615,6 +644,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "2024–2025",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -631,6 +661,7 @@
       "evidenceStatus": "有公開佐證，仍缺原定口徑",
       "evidencePeriod": "2025",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -647,6 +678,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "2024–2025",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -663,6 +695,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -679,6 +712,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "2024–2025",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -695,6 +729,7 @@
       "evidenceStatus": "已核實",
       "evidencePeriod": "2023-12；2026-02 發表",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": true,
       "answerValue": "疾管署疫情報導記載 2023 年事件由衛生與動物防疫單位合作",
       "active": true
     },
@@ -711,6 +746,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "2024–2025",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -727,6 +763,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -743,6 +780,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "2024–2025",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -759,6 +797,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -775,6 +814,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "2024–2025",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -791,6 +831,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -807,6 +848,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "2024–2025",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -823,6 +865,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -839,6 +882,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "2024–2025",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     },
@@ -855,6 +899,7 @@
       "evidenceStatus": "未找到可採用的公開值",
       "evidencePeriod": "",
       "evidenceScope": "臺灣",
+      "scopeConfirmed": false,
       "answerValue": null,
       "active": true
     }

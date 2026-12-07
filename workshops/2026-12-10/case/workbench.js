@@ -69,11 +69,11 @@ function initEvidenceWeights(onChange) {
       group = model.groupWeights(votes);
       const entries = evidenceCriteria.map(({ id, name }, i) => {
         const item = document.createElement("li");
-        item.textContent = id + " " + name + " ／ " + group.weights[i].toFixed(4) + " ／ 順位權重 " + group.ranks[i];
+        item.textContent = id + " " + name + " ／ " + group.weights[i].toFixed(4) + (group.ranks ? " ／ 順位權重 " + group.ranks[i] : "");
         return item;
       });
       summary.replaceChildren(...entries);
-      updateStatus("個別 CR " + consistency + "。群體 CR " + group.cr.toFixed(3) + "。");
+      updateStatus("個別 CR " + consistency + "。群體 CR " + group.cr.toFixed(3) + "。" + (group.ranks ? "" : "準則同順位，請記錄共識後再計分。"));
     } catch (error) {
       updateStatus(error.message + " 個別 CR " + consistency + "。", true);
     }

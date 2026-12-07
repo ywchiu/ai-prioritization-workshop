@@ -9,10 +9,7 @@
 - [PowerPoint 投影片](workshops/2026-12-10/slides.pptx)｜[PDF 投影片](workshops/2026-12-10/slides.pdf)｜[離線實作包](workshops/2026-12-10/ohzdp-case.zip)
 - [講師示範包](workshops/2026-12-10/instructor-demo.zip)｜[專案執行與交付](workshops/2026-12-10/instructor-demo/project-delivery.md)｜[防檢署填答問卷](workshops/2026-12-10/instructor-demo/aphia-questionnaire.md)
 - [步驟三送審草案、22 案理由及防檢署承辦檔](workshops/2026-12-10/step-3/)
-- [步驟四評選準則、10 案試填與補件問卷](workshops/2026-12-10/step-4/)
-- [步驟五 AHP 問卷、兩署投票與同 10 案權重交接](workshops/2026-12-10/step-5/)
-- [步驟六 10 案自動計分、排序及補件窗口](workshops/2026-12-10/step-6/)
-- [步驟三至六｜疾管署及防檢署送審包](workshops/2026-12-10/review-package/)
+- [步驟三至六｜兩署統一送審入口 v1.6](workshops/2026-12-10/review-package/)｜[同 10 案計分、正規化與停排示範](workshops/2026-12-10/instructor-demo/scoring/README.md)
 
 ## 2026/09/10 工作坊
 
