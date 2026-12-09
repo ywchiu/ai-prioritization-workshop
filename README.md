@@ -2,14 +2,11 @@
 
 ## 2026/12/10 全天課程
 
-專案目標是完成我國人畜共通傳染病重要性排序，交付可追溯、可重算的證據與結果。12/10 用臺灣 22 個候選驗證整套操作，並安排正式名單複核、跨機關索資、問卷與結果核定。
+接續 9/10，上午回顧步驟一到四並講步驟五（權重），下午講步驟六（計分與排序）、完整案例與 AI Agent。
 
-- [12/10 課程入口與議程](workshops/2026-12-10/)
-- [臺灣 22 個候選公開證據與 660 筆背景盤點](workshops/2026-12-10/public-evidence/)
-- [PowerPoint 投影片](workshops/2026-12-10/slides.pptx)｜[PDF 投影片](workshops/2026-12-10/slides.pdf)｜[離線實作包](workshops/2026-12-10/ohzdp-case.zip)
-- [講師示範包](workshops/2026-12-10/instructor-demo.zip)｜[專案執行與交付](workshops/2026-12-10/instructor-demo/project-delivery.md)｜[防檢署填答問卷](workshops/2026-12-10/instructor-demo/aphia-questionnaire.md)
-- [步驟三送審草案、22 案理由及防檢署承辦檔](workshops/2026-12-10/step-3/)
-- [步驟三至六｜兩署統一送審入口 v1.6](workshops/2026-12-10/review-package/)｜[同 10 案計分、正規化與停排示範](workshops/2026-12-10/instructor-demo/scoring/README.md)
+- **[課堂操作手冊](workshops/2026-12-10/classroom-guide.md)**：每一段要討論什麼、要貼給 ChatGPT 的提示詞、怎麼動手做
+- [12/10 課程入口與時間表](workshops/2026-12-10/)｜[離線實作包](workshops/2026-12-10/ohzdp-case.zip)
+- [臺灣 22 個候選公開證據](workshops/2026-12-10/public-evidence/)｜[步驟三 22 案逐案審查](workshops/2026-12-10/step-3/)｜[計分練習說明](workshops/2026-12-10/instructor-demo/scoring/README.md)
 
 ## 2026/09/10 工作坊
 
