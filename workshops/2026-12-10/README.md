@@ -66,7 +66,7 @@
 - [講師示範包](instructor-demo.zip)
 - [臺灣 22 項候選公開證據](public-evidence/)｜[逐候選索資總表](public-evidence/methodology-gap-summary.csv)
 - [步驟三至六送審資料 v1.6](review-package/)｜[防檢署填答問卷](instructor-demo/aphia-questionnaire.md)
-- [9/10 步驟一到四的實作手冊](../../materials/labs/README.md)
+- [9/10 第一次工作坊：步驟一到四](../2026-09-10/README.md)
 
 ## 使用資料的原則
 
