@@ -1,0 +1,6 @@
+﻿題號,準則代碼,題目,題型,滿分,選項與分數,答題資料來源
+C1,C1,"Is case fatality rate greater than 5% if untreated, or does the pathogen cause long term disability in greater than 10% of people infected?",單選,1,a) Yes (1)；b) No (0),- CDC - WHO
+C2,C2,"In the absence of a control program, does the pathogen/disease cause greater than 5% mortality or decrease production more than 25% in food producing animals?",單選,1,a) Yes (1)；b) No (0),- FAO - OIE - Center for Food Security and Public Health- Iowa State
+C3,C3,Is there an effective vaccine in humans or animals or an effective treatment in humans?,單選,3,a) No (1/3)；b) Human or Animal (2/3)；c) Human AND Animal (3/3),- CDC - WHO - OIE - Center for Food Security and Public Health- Iowa State
+C4,C4,Surveillance/control measures in the Ministry of Health (MOH) and/or the Ministry of Agriculture (MOA)?,單選,3,a) No (1/3)；b) MOH or MOA (2/3)；c) MOH and MOA (3/3),- Inquiry to ‘Country X’
+C5,C5,Is the pathogen listed as class A or B on the select agent list?,單選,1,a) Yes (1)；b) No (0),- CDC

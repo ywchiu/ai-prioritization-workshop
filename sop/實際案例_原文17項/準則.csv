@@ -1,0 +1,6 @@
+﻿準則代碼,準則名稱,權重,說明
+C1,人類嚴重度,,"Is case fatality rate greater than 5% if untreated, or does the pathogen cause long term disability in greater than 10% of people infected?"
+C2,食用動物死亡與生產衝擊,,"In the absence of a control program, does the pathogen/disease cause greater than 5% mortality or decrease production more than 25% in food producing animals?"
+C3,防治可行性,,Is there an effective vaccine in humans or animals or an effective treatment in humans?
+C4,部門合作條件,,Surveillance/control measures in the Ministry of Health (MOH) and/or the Ministry of Agriculture (MOA)?
+C5,生物恐怖相關清單,,Is the pathogen listed as class A or B on the select agent list?
